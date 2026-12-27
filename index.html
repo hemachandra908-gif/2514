@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>2514 ❤️ A Special Surprise for Ishwarya</title>
+
+<meta name="description" content="2514 - A special movie date invitation made with love for Ishwarya.">
+<meta name="robots" content="index, follow">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #f8a5c2);
+    overflow: hidden;
+    text-align: center;
+}
+
+.card {
+    background: white;
+    padding: 35px 22px;
+    border-radius: 25px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 35px #a83b6540;
+    z-index: 2;
+}
+
+h1 {
+    color: #e84375;
+    font-size: 30px;
+}
+
+h2 {
+    color: #e84375;
+    font-size: 24px;
+}
+
+p {
+    color: #555;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.heart {
+    font-size: 55px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+button {
+    border: none;
+    padding: 14px 25px;
+    margin: 10px 5px;
+    border-radius: 30px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.yes {
+    background: #e84375;
+    color: white;
+}
+
+.no {
+    background: #ffe0eb;
+    color: #d6336c;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+#result {
+    color: #e84375;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    animation: floatUp 6s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="heart">❤️</div>
+
+    <h1>Hey Ishwarya!</h1>
+
+    <p>
+        I have a little question for you...
+    </p>
+
+    <h2>
+        Will you come for a movie
+        with me this Tuesday? 🎬
+    </h2>
+
+    <p>
+        Just you, me, popcorn and
+        a beautiful memory together. 🍿
+    </p>
+
+    <button class="yes" onclick="sayYes()">
+        YES! ❤️
+    </button>
+
+    <button class="no" onclick="sayMaybe()">
+        Maybe 🙈
+    </button>
+
+    <p id="result"></p>
+
+</div>
+
+<script>
+
+function sayYes() {
+    document.getElementById("result").innerHTML =
+    "YAYYY! ❤️ It's a date! Can't wait to see you! 🥰";
+}
+
+function sayMaybe() {
+    document.getElementById("result").innerHTML =
+    "Take your time, beautiful! ❤️";
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "floating";
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 600);
+
+</script>
+
+</body>
+</html>
